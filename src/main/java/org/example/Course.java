@@ -1,7 +1,14 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 
+@EqualsAndHashCode
+@Getter
+@Setter
 public class Course {
     private String courseId;
     private String courseName;
@@ -11,4 +18,14 @@ public class Course {
     private ArrayList<Student> registeredStudents;
 
     private static int nextId = 1;
+
+    public String toSimplifiedString() {
+        final StringBuilder sb = new StringBuilder("Course{");
+        sb.append("courseId='").append(courseId).append('\'');
+        sb.append(", courseName='").append(courseName).append('\'');
+        sb.append(", credits=").append(credits);
+        sb.append(", department=").append(department);
+        sb.append('}');
+        return sb.toString();
+    }
 }
