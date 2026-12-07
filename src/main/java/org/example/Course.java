@@ -16,7 +16,7 @@ public class Course {
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
-    private ArrayList<Double> finalScores;
+    private ArrayList<Integer> finalScores;
 
     private static int nextId = 1;
 
@@ -27,6 +27,7 @@ public class Course {
         this.department = department;
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
     }
 
     /**
@@ -87,6 +88,62 @@ public class Course {
         }
 
         return averages;
+    }
+
+    /**
+     * Adds an assignment to the course
+     * @param assignmentName The assignment's name
+     * @param weight The assignment's weight
+     * @return Returns true if the assignment is added successfully, false otherwise
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        if (assignmentName == null) {
+            return false;
+        }
+
+        Assignment assignment = new Assignment(assignmentName, weight);
+        return true;
+    }
+
+    /**
+     * Generates random scores for every assignment
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+    }
+
+    /**
+     * Displays the scores of the assignments of every student
+     */
+    public void displayScores() {
+        // header (for assignment names)
+        System.out.printf("%-20s", "");
+
+        for (Assignment assignment : assignments) {
+            if (assignment == null) {
+                System.out.printf("%-15s", "N/A");
+            } else {
+                System.out.printf("%-15s", assignment.getAssignmentName());
+            }
+        }
+
+        System.out.printf("%-15s", "Final Score");
+
+        // student rows
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%20s", registeredStudents.get(i));
+
+            for (Assignment assignment : assignments) {
+                if (assignment == null || assignment.getScores().get(i) == null) {
+                    System.out.printf("%-15s", "N/A");
+                } else {
+                    System.out.printf("%15d", assignment.getScores().get(i));
+                }
+            }
+        }
+
     }
 
     public String toSimplifiedString() {
