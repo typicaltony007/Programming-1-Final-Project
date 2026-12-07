@@ -115,6 +115,21 @@ public class Course {
     }
 
     /**
+     * Calculates the weighted final scores and stores it in the finalScores array
+     */
+    private void calculateFinalScores() {
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double sum = 0;
+            for (Assignment assignment : assignments) {
+                sum += assignment.getScores().get(i);
+            }
+            sum /= assignments.size();
+            sum =  Math.round(sum);
+            finalScores.set(i, (int) sum);
+        }
+    }
+
+    /**
      * Displays the scores of the assignments of every student
      */
     public void displayScores() {
@@ -143,7 +158,6 @@ public class Course {
                 }
             }
         }
-
     }
 
     public String toSimplifiedString() {
