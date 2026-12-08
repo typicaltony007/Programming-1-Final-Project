@@ -72,7 +72,7 @@ public class Student {
         final StringBuilder sb = new StringBuilder("Student{");
         sb.append("studentId='").append(studentId).append('\'');
         sb.append(", studentName='").append(studentName).append('\'');
-        sb.append(", department=").append(department);
+        sb.append(", department=").append((department == null)? "N/A" : department.getDepartmentName());
         sb.append('}');
         return sb.toString();
     }

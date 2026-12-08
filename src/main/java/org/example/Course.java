@@ -43,8 +43,7 @@ public class Course {
             sum += assignment.getWeight();
         }
 
-        return sum == 1.0;
-        // since weight is stored as a percentage (0.20 instead of 20) so we use 1 instead of 100
+        return sum == 1;
     }
 
     /**
@@ -150,7 +149,7 @@ public class Course {
             }
         }
 
-        System.out.printf("%-15s", "Final Score \n");
+        System.out.printf("%-15s\n", "Final Scores");
 
         // student rows
         calculateFinalScores();
@@ -164,15 +163,21 @@ public class Course {
                     System.out.printf("%-15d", assignment.getScores().get(i));
                 }
             }
-            System.out.printf("%-15d \n", finalScores.get(i));
+
+            if (finalScores.get(i) == null) {
+                System.out.printf("%-15s\n", "N/A");
+            } else {
+                System.out.printf("%-15d\n", finalScores.get(i));
+            }
         }
 
         // average rows
         System.out.printf("%-20s", "Averages");
 
         for (Assignment assignment : assignments) {
-            System.out.printf("%-15d", (int) assignment.calcAssignmentAvg());
+            System.out.printf("%-15d", (int) Math.round(assignment.calcAssignmentAvg()));
         }
+        System.out.printf("%-15s\n", "");
     }
 
     public String toSimplifiedString() {
@@ -180,7 +185,7 @@ public class Course {
         sb.append("courseId='").append(courseId).append('\'');
         sb.append(", courseName='").append(courseName).append('\'');
         sb.append(", credits=").append(credits);
-        sb.append(", department=").append(department);
+        sb.append(", department=").append((department == null)? "N/A" : department.getDepartmentName());
         sb.append('}');
         return sb.toString();
     }
