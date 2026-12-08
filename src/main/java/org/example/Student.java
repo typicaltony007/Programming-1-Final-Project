@@ -84,7 +84,7 @@ public class Student {
         sb.append(", studentName='").append(studentName).append('\'');
         sb.append(", gender=").append(gender);
         sb.append(", address=").append(address);
-        sb.append(", department=").append(department);
+        sb.append(", department=").append((department == null)? "N/A" : department.getDepartmentName());
         sb.append(", registeredCourses= [");
         for (Course course : registeredCourses) {
             sb.append(course.toSimplifiedString());

@@ -8,11 +8,13 @@ import java.util.ArrayList;
 
 @EqualsAndHashCode
 @Getter
-@Setter
 public class Course {
     private String courseId;
+    @Setter
     private String courseName;
+    @Setter
     private double credits;
+    @Setter
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
@@ -41,7 +43,7 @@ public class Course {
             sum += assignment.getWeight();
         }
 
-        return sum == 1;
+        return sum == 1.0;
         // since weight is stored as a percentage (0.20 instead of 20) so we use 1 instead of 100
     }
 
@@ -70,7 +72,7 @@ public class Course {
      * Calculates the students' weighted average score
      * @return Returns an array of the students'
      */
-    public int[] calcStudentAverage() {
+    public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
 
         for (int i = 0; i < registeredStudents.size(); i++) {
@@ -102,6 +104,13 @@ public class Course {
         }
 
         Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignments.add(assignment);
+
         return true;
     }
 
@@ -112,20 +121,17 @@ public class Course {
         for (Assignment assignment : assignments) {
             assignment.generateRandomScore();
         }
+
+        calculateFinalScores();
     }
 
     /**
      * Calculates the weighted final scores and stores it in the finalScores array
      */
     private void calculateFinalScores() {
-        for (int i = 0; i < registeredStudents.size(); i++) {
-            double sum = 0;
-            for (Assignment assignment : assignments) {
-                sum += assignment.getScores().get(i);
-            }
-            sum /= assignments.size();
-            sum =  Math.round(sum);
-            finalScores.set(i, (int) sum);
+        int[] averages = calcStudentsAverage();
+        for (int i = 0; i < averages.length; i++) {
+            finalScores.set(i, averages[i]);
         }
     }
 
@@ -144,19 +150,28 @@ public class Course {
             }
         }
 
-        System.out.printf("%-15s", "Final Score");
+        System.out.printf("%-15s", "Final Score \n");
 
         // student rows
+        calculateFinalScores();
         for (int i = 0; i < registeredStudents.size(); i++) {
-            System.out.printf("%20s", registeredStudents.get(i));
+            System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
 
             for (Assignment assignment : assignments) {
                 if (assignment == null || assignment.getScores().get(i) == null) {
                     System.out.printf("%-15s", "N/A");
                 } else {
-                    System.out.printf("%15d", assignment.getScores().get(i));
+                    System.out.printf("%-15d", assignment.getScores().get(i));
                 }
             }
+            System.out.printf("%-15d \n", finalScores.get(i));
+        }
+
+        // average rows
+        System.out.printf("%-20s", "Averages");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%-15d", (int) assignment.calcAssignmentAvg());
         }
     }
 
@@ -166,6 +181,24 @@ public class Course {
         sb.append(", courseName='").append(courseName).append('\'');
         sb.append(", credits=").append(credits);
         sb.append(", department=").append(department);
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Course{");
+        sb.append("courseId='").append(courseId).append('\'');
+        sb.append(", courseName='").append(courseName).append('\'');
+        sb.append(", credits=").append(credits);
+        sb.append(", department=").append((department == null)? "N/A" : department.getDepartmentName());
+        sb.append(", assignments=").append(assignments);
+        sb.append(", registeredStudents= [");
+        for (Student student : registeredStudents) {
+            sb.append(student.toSimplifiedString());
+        }
+        sb.append(" ]");
+        sb.append(", isAssignmentWeightValid=").append(isAssignmentWeightValid());
         sb.append('}');
         return sb.toString();
     }
