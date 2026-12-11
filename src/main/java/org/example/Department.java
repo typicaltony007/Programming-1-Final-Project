@@ -33,8 +33,10 @@ public class Department {
      * @return Returns true if the department name only has letters or space, false otherwise
      */
     private static boolean isDepartmentNameValid(String departmentName) {
-        for (char c : departmentName.toCharArray()) {
-            if (!Character.isSpaceChar(c) || !Character.isLetter(c)) {
+        char[] chars = departmentName.toCharArray();
+
+        for (char c : chars) {
+            if (!Character.isSpaceChar(c) && !Character.isLetter(c)) {
                 return false;
             }
         }
