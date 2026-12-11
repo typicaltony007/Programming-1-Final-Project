@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 public class AssignmentTest {
     Department math;
     Course discreteMath;
@@ -36,10 +38,6 @@ public class AssignmentTest {
         discreteMath.addAssignment("Assignment2", 20);
         discreteMath.addAssignment("Assignment3", 20);
         discreteMath.addAssignment("Final", 40);
-
-        for (Assignment assignment : discreteMath.getAssignments()) {
-            assignment.generateRandomScore();
-        }
     }
 
     @AfterEach
@@ -55,9 +53,38 @@ public class AssignmentTest {
     }
 
     @Test
-    void calcAssignmentAvgTest() {
-        for (int scores : discreteMath.getAssignments().get(1).getScores()) {
+    void calcAssignmentAvgTest_General() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);
+        discreteMath.getAssignments().getFirst().getScores().set(1, 60);
+        discreteMath.getAssignments().getFirst().getScores().set(2, 40);
 
-        }
+        double expected = 60;
+        double result = discreteMath.getAssignments().getFirst().calcAssignmentAvg();
+
+        Assertions.assertEquals(expected, result, 0.0001);
+    }
+
+    @Test
+    void calcAssignmentAvgTest_Edge1_ScoreNull() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);
+        discreteMath.getAssignments().get(1).getScores().set(1, 60);
+        discreteMath.getAssignments().get(1).getScores().set(2, 40);
+
+        double expected = 80.0 / 3;
+        double result = discreteMath.getAssignments().getFirst().calcAssignmentAvg();
+
+        Assertions.assertEquals(expected, result, 0.0001);
+    }
+
+    @Test
+    void calcAssignmentAvgTest_Edge2_ScoreNull() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);
+        discreteMath.getAssignments().get(1).getScores().set(1, 60);
+        discreteMath.getAssignments().get(1).getScores().set(2, 40);
+
+        double expected = (60.0 + 40.0) / 3;
+        double result = discreteMath.getAssignments().get(1).calcAssignmentAvg();
+
+        Assertions.assertEquals(expected, result, 0.0001);
     }
 }

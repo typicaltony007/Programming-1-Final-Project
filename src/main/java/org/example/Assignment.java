@@ -38,8 +38,12 @@ public class Assignment {
     public double calcAssignmentAvg() {
         double sum = 0;
 
-        for (int score : scores) {
-            sum += score;
+        for (Integer score : scores) {
+            if (score == null) {
+                sum += 0;
+            } else {
+                sum += score;
+                }
         }
 
         return sum / scores.size();
