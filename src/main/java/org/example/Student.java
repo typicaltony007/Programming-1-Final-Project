@@ -45,6 +45,7 @@ public class Student {
 
         registeredCourses.add(course);              // add course to student
         course.getRegisteredStudents().add(this);   // add student to course
+        course.getFinalScores().add(null);
 
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().add(null);
