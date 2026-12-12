@@ -122,6 +122,25 @@ public class CourseTest {
 
     @Test
     void calcStudentAverageTest_General() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);    // assignment1
+        discreteMath.getAssignments().getFirst().getScores().set(1, 60);
+        discreteMath.getAssignments().getFirst().getScores().set(2, 40);
 
+        discreteMath.getAssignments().get(1).getScores().set(0, 80);        // assignment2
+        discreteMath.getAssignments().get(1).getScores().set(1, 60);
+        discreteMath.getAssignments().get(1).getScores().set(2, 40);
+
+        discreteMath.getAssignments().get(2).getScores().set(0, 80);        // assignment3
+        discreteMath.getAssignments().get(2).getScores().set(1, 60);
+        discreteMath.getAssignments().get(2).getScores().set(2, 40);
+
+        discreteMath.getAssignments().get(3).getScores().set(0, 80);        // finals
+        discreteMath.getAssignments().get(3).getScores().set(1, 60);
+        discreteMath.getAssignments().get(3).getScores().set(2, 40);
+
+        int[] expected = {80, 60, 40};
+        int[] result = discreteMath.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
     }
 }
