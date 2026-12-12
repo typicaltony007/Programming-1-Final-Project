@@ -119,4 +119,9 @@ public class CourseTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    @Test
+    void calcStudentAverageTest_General() {
+
+    }
 }
