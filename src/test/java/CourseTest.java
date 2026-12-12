@@ -1,7 +1,4 @@
-import org.example.Address;
-import org.example.Course;
-import org.example.Department;
-import org.example.Student;
+import org.example.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -142,5 +139,87 @@ public class CourseTest {
         int[] result = discreteMath.calcStudentsAverage();
 
         Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void calcStudentAverageTest_Edge_OneIsNull1() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);    // assignment1
+        discreteMath.getAssignments().getFirst().getScores().set(1, 60);
+        discreteMath.getAssignments().getFirst().getScores().set(2, null);
+
+        discreteMath.getAssignments().get(1).getScores().set(0, 80);        // assignment2
+        discreteMath.getAssignments().get(1).getScores().set(1, 60);
+        discreteMath.getAssignments().get(1).getScores().set(2, null);
+
+        discreteMath.getAssignments().get(2).getScores().set(0, 80);        // assignment3
+        discreteMath.getAssignments().get(2).getScores().set(1, 60);
+        discreteMath.getAssignments().get(2).getScores().set(2, null);
+
+        discreteMath.getAssignments().get(3).getScores().set(0, 80);        // finals
+        discreteMath.getAssignments().get(3).getScores().set(1, 60);
+        discreteMath.getAssignments().get(3).getScores().set(2, null);
+
+        int[] expected = {80, 60, 0};
+        int[] result = discreteMath.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void calcStudentAverageTest_Edge_OneIsNull2() {
+        discreteMath.getAssignments().getFirst().getScores().set(0, 80);    // assignment1
+        discreteMath.getAssignments().getFirst().getScores().set(1, 60);
+        discreteMath.getAssignments().getFirst().getScores().set(2, null);
+
+        discreteMath.getAssignments().get(1).getScores().set(0, 80);        // assignment2
+        discreteMath.getAssignments().get(1).getScores().set(1, 60);
+        discreteMath.getAssignments().get(1).getScores().set(2, null);
+
+        discreteMath.getAssignments().get(2).getScores().set(0, 80);        // assignment3
+        discreteMath.getAssignments().get(2).getScores().set(1, 60);
+        discreteMath.getAssignments().get(2).getScores().set(2, null);
+
+        discreteMath.getAssignments().get(3).getScores().set(0, 80);        // finals
+        discreteMath.getAssignments().get(3).getScores().set(1, 60);
+        discreteMath.getAssignments().get(3).getScores().set(2, 100);
+
+        int[] expected = {80, 60, 40};
+        int[] result = discreteMath.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void addAssignmentTest_General() {
+        discreteMath.addAssignment("Bonus Assignment", 10);
+
+        Integer[] expected = {null, null, null};
+        ArrayList<Integer> result = discreteMath.getAssignments().getLast().getScores();
+
+        Assertions.assertArrayEquals(expected, result.toArray());
+    }
+
+    @Test
+    void addAssignmentTest_Edge_Null() {
+        boolean expected = false;
+        boolean result = discreteMath.addAssignment(null, 10);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void addAssignmentTest_Edge_NegativeWeight() {
+        boolean expected = false;
+        boolean result = discreteMath.addAssignment("Bonus", -10);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void addAssignmentTest_Edge_BlankName() {
+        boolean expected = false;
+        boolean result = discreteMath.addAssignment("", 10);
+
+        Assertions.assertEquals(expected, result);
     }
 }

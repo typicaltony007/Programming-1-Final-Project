@@ -99,7 +99,7 @@ public class Course {
      * @return Returns true if the assignment is added successfully, false otherwise
      */
     public boolean addAssignment(String assignmentName, double weight) {
-        if (assignmentName == null) {
+        if (weight < 0 ||  assignmentName == null || assignmentName.isBlank()) {
             return false;
         }
 

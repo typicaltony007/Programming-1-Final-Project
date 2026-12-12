@@ -27,5 +27,7 @@ public class Main {
         }
 
         discreteMath.displayScores();
+
+        System.out.println(discreteMath.getAssignments().toString());
     }
 }
